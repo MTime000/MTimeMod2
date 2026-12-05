@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "particlefix",
+	"version": "${version}",
+	"name": "ParticleFix",
+	"description": "Counts particles in nearby chunks and points an arrow to the densest one.",
+	"authors": ["you"],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": { "client": ["com.particlefix.ParticleFixClient"] },
+	"mixins": [ { "config": "particlefix.mixins.json", "environment": "client" } ],
+	"depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.1", "java": ">=25", "fabric-api": "*" }
+}
