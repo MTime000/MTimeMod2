@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -22,15 +22,15 @@ public class ParticleFixClient implements ClientModInitializer {
 				Identifier.fromNamespaceAndPath("particlefix", "hud"), this::render);
 	}
 
-	private void render(GuiGraphics g, net.minecraft.client.DeltaTracker dt) {
+	private void render(GuiGraphicsExtractor g, net.minecraft.client.DeltaTracker dt) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.options.hideGui) return;
-		g.drawString(mc.font, "Частицы рядом: " + ParticleTracker.total, 6, 6, 0xFFFFFFFF, true);
+		g.text(mc.font, "Частицы рядом: " + ParticleTracker.total, 6, 6, 0xFFFFFFFF, true);
 		if (!ParticleTracker.hasTarget) {
-			g.drawString(mc.font, "Больше всего: —", 6, 18, 0xFFAAAAAA, true);
+			g.text(mc.font, "Больше всего: —", 6, 18, 0xFFAAAAAA, true);
 			return;
 		}
-		g.drawString(mc.font, "Больше всего: чанк [" + ParticleTracker.bestChunkX + ", " + ParticleTracker.bestChunkZ
+		g.text(mc.font, "Больше всего: чанк [" + ParticleTracker.bestChunkX + ", " + ParticleTracker.bestChunkZ
 				+ "] — " + ParticleTracker.bestCount, 6, 18, 0xFFFFFF55, true);
 
 		Vec3 c = ParticleTracker.bestCenter();
@@ -43,8 +43,8 @@ public class ParticleFixClient implements ClientModInitializer {
 		g.pose().translate(cx, cy);
 		g.pose().rotate((float) Math.toRadians(rel));
 		int col = 0xFFFF5555;
-		g.fill(-1, -4, 2, 12, col);                 // древко
-		for (int i = 0; i < 8; i++) g.fill(-i, -14 + i, i + 1, -13 + i, col); // наконечник
+		g.fill(-1, -4, 2, 12, col);
+		for (int i = 0; i < 8; i++) g.fill(-i, -14 + i, i + 1, -13 + i, col);
 		g.pose().popMatrix();
 	}
 }
